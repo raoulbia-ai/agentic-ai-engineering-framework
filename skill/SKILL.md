@@ -1,7 +1,7 @@
 ---
 name: agentic-ai-engineering-framework
 description: "Review an AI agent or agentic workflow (repo, config or design) against a six-stage engineering framework (design, build, integrate, evaluate, deploy, operate) and get a short, evidence-based report of the top gaps with concrete next steps. Also turns a new agent idea into a one-page design brief: is an agent warranted, architecture, autonomy limits, first experiment. Read-only advice, not certification. Triggers: 'review my agent', 'agent readiness review', 'is my agent production ready', 'is this a good agent use case', 'agent design review', 'scope a new agent', 'review this agent repo', 'agent checklist'. Exclude: choosing an SDK or vendor, general code review, legal or compliance sign-off."
-version: 0.1.13
+version: 0.1.14
 author: raoulbia-ai
 ---
 
@@ -40,12 +40,14 @@ Cross-cutting: `references/principles-and-governance.md` (principles, example ri
 - **Bounded autonomy:** what the agent may do, must not do, and when it stops or escalates.
 - **Enforce outside the model:** permissions and safety invariants need controls the model cannot talk its way around.
 
+In a review, give each principle a verdict with evidence before judging the checklist. In a design brief, show how each one is applied. A stated reason or a README claim is a claim; only results are evidence.
+
 ## Review mode
 
 1. Read `references/review-procedure.md` first. It defines the steps, evidence sources, status values and the report format.
 2. State scope and risk tier, then collect evidence from the repo (read-only).
-3. Judge items from `references/checklist.md`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
-4. Report (include the list of skill files you opened in Scope): top findings (max 7, each with evidence, why it matters and a concrete next step), a stage-by-stage view of all six stages, and the questions only the owner can answer.
+3. Judge the five principles first (the procedure gives a test for each), then items from `references/checklist.md`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
+4. Report (include the list of skill files you opened in Scope): a principles table, top findings (max 7, each with evidence, why it matters and a concrete next step), a stage-by-stage view of all six stages, and the questions only the owner can answer.
 
 ## Scoping mode
 
@@ -61,10 +63,11 @@ Start with Stage 1 (`references/01-design.md`) with the user, then take the requ
 
 ## Quality Checklist
 
-- [ ] Scope, commit and risk tier stated
+- [ ] Scope, commit, risk tier and the design as built stated
+- [ ] All five principles have a verdict with evidence specific to this target
 - [ ] Every finding has evidence or an explicit "looked in X, found none"
 - [ ] At most 7 top findings, each with a concrete next step
-- [ ] All six stages have lines specific to this target or request, not only counts
+- [ ] All six stages are covered; lines are specific to this target or request
 - [ ] Items not visible in the repo are listed as questions, not guessed
 - [ ] No pass/fail verdict on the whole system
 
