@@ -20,8 +20,8 @@ Use the example tiers in `principles-and-governance.md` (Low / Medium / High) un
 
 | Tier | Review depth |
 |---|---|
-| Low | Stages 1, 2 and 4 at a glance; skip 5 and 6 detail |
-| Medium | All stages. "Key items" = bullets that touch writes, approvals, credentials, untrusted input, evaluation and ownership; others may be summarised in one line |
+| Low | All six stages at a glance; one line per bullet |
+| Medium | All six stages at the same depth; no stage is summarised away |
 | High | All stages, full detail |
 
 Applying "if two tiers fit, take the higher": only raise the tier when the higher tier's signs are actually present in the target (external or irreversible actions, money, production, personal or customer data, multi-tenant). Possible misuse of the tool is not a sign. Data that goes to an approved internal endpoint after the user confirms each send does not by itself make a tool Medium. State the reasoning in one line.
@@ -45,21 +45,28 @@ Look in these places before judging. Search broadly first, read second.
 
 Quick searches that make "looked in X, found none" fast and consistent (adapt to the language):
 
-| Looking for | Search for |
-|---|---|
-| Write or execute capability | file writes, commands, deletions, state-changing API calls, MCP tool names |
-| Approval gates | `approve`, `confirm`, `human`, `review`, `dry.?run`, `draft` |
-| Untrusted input handling | `untrusted`, `sanitize`, `escape`, `inject`, `treat .* as data` |
-| Secrets | `token`, `secret`, `password`, `.env`, file-permission settings, `gitignore` |
-| Limits and stop rules | `max_`, `budget`, `timeout`, `retry`, `limit`, `stop` |
-| Logging and audit | `audit`, `log`, `trace`, `redact` |
-| Evaluation | `eval`, `golden`, `benchmark`, `tests/`, CI job names |
+Run at least one search for every stage in scope.
+
+| Stage | Looking for | Search for |
+|---|---|---|
+| Design | Value, baseline, alternatives, owner | `baseline`, `why`, `non-goal`, `success`, `metric`, `owner`, `CODEOWNERS` |
+| Build | Write or execute capability | file writes, commands, deletions, state-changing API calls, MCP tool names |
+| Build | Approval gates | `approve`, `confirm`, `human`, `review`, `dry.?run`, `draft` |
+| Build | Limits and stop rules | `max_`, `budget`, `timeout`, `retry`, `limit`, `stop` |
+| Build | Model choice, context, state, memory | model names and config, `prompt`, `memory`, `state`, `context`, `version` |
+| Integrate | Untrusted input handling | `untrusted`, `sanitize`, `escape`, `inject`, `treat .* as data` |
+| Integrate | Secrets | `token`, `secret`, `password`, `.env`, file-permission settings, `gitignore` |
+| Evaluate | Evaluation | `eval`, `golden`, `benchmark`, `tests/`, CI job names |
+| Deploy | Release and rollback | `release`, `rollback`, `canary`, `migrat`, lockfiles, pipeline files, changelog |
+| Operate | Logging and audit | `audit`, `log`, `trace`, `redact` |
+| Operate | Monitoring, cost, fallback | `metric`, `latency`, `cost`, `usage`, `fallback`, `alert` |
+| Operate | Hooks, incidents, feedback, retirement | `hook`, `incident`, `runbook`, `postmortem`, `feedback`, `deprecat` |
 
 Duplicated files (for example the same `AGENTS.md` copied into many agent folders, or v2/v3 content directories): review one copy and the newest version, confirm the others are identical with a diff, and report differences only.
 
 ## 4. Judge each checklist item
 
-Use the items in `checklist.md`. For every stage that is in scope at this tier, also open the stage file and use its readiness questions as the detail (low tier: stages 1, 2 and 4 only; medium and high: all six). Status values:
+Use the items in `checklist.md`. For every stage that is in scope at this tier, also open the stage file and use its readiness questions as the detail. Status values:
 
 | Status | Meaning |
 |---|---|
@@ -71,7 +78,7 @@ Use the items in `checklist.md`. For every stage that is in scope at this tier, 
 
 Rule of thumb for compound bullets: more than half the clauses met = Partial; half or fewer = Missing; always name the missing clauses.
 
-Checklist bullets are compound (several controls in one line). Give each bullet one status using the **worst clause**, and name the failing clause in the finding. Count bullets, not clauses, in the stage summary.
+Checklist bullets are compound (several controls in one line). Give each bullet one status using the **worst clause**, and name the failing clause in the finding. Count bullets, not clauses, in the stage-by-stage table.
 
 A snapshot or partial checkout has no deployed config, runtime defaults or history. Treat anything that would live there as "Can't tell", not "Missing". Say in Scope that it was a snapshot.
 
@@ -100,9 +107,12 @@ Risk tier: <low|medium|high> because <one line>
    Next step: <one concrete action>
 ...
 
-## Stage summary
+## Stage by stage
 | Stage | Met | Partial | Missing | Can't tell | N/A |
 |---|---|---|---|---|---|
+
+<for all six stages in order, one line for each checklist bullet that no finding above covers>
+- <Stage> | <status>: <what this target does or lacks, with evidence> -> <next step or question; none if Met; the reason if N/A>
 
 ## Questions for the owner (can't tell items)
 - ...
@@ -115,6 +125,8 @@ If there are more than 7 issues, keep the top 7 and put the rest in a short "Add
 
 Severity examples: High = a role described as read-only or "never edits" that holds write or shell tools with nothing outside the model blocking it; an approval that exists only in the UI while the server applies whatever is sent; secrets copied into plaintext config. Medium = the same role boundary where the runtime prompts per call (a control that depends on the user not auto-approving); an approval enforced by the server but not bound to what was shown. Low = missing hygiene such as no CI lint. For a local single-user tool, an approval that is confirmed in the UI and CSRF-protected on the server, but not bound to what was shown, is Medium at most; it is High only if the action is irreversible or reaches shared systems with no other check.
 
+Rate every stage by the same test: how likely is it to cause harm, wasted effort or an unnoticed failure for this system? For example, High can also be no way to undo or reconcile a released change with external effects, or no way for the owner to notice that quality or cost has degraded.
+
 Severity guide: High = a consequential action or sensitive data is not controlled outside the model, or a critical invariant has no test, or there is no evaluation at all for a system that decides or writes. Medium = a control exists but is untested or prompt-only. Low = missing hygiene that does not change risk much.
 
 ## 6. Quality bar for the report
@@ -125,13 +137,14 @@ Severity guide: High = a consequential action or sensitive data is not controlle
 
 - No finding without evidence or an explicit "not found after looking in <places>".
 - No more than 7 top findings. Merge related ones. Detail goes below, not above.
+- Every stage-by-stage line says something about this target. A line that only restates the bullet is padding.
 - Next steps are concrete (what to add, where), not "improve security".
 - Do not pad with praise or restate the framework.
 - Do not score the whole system as pass/fail. The framework gives questions, not certification.
 
 ## Scoping mode (new idea, no repo)
 
-Walk Stage 1 only (`01-design.md`). Ask the user for: who it serves, how the work is done today and what that costs, the baseline quality, what must never happen, and who would own it. If the user cannot answer, list it under "Open questions" and say what you assumed. Do not invent numbers: propose thresholds only as "proposed, owner to confirm".
+Cover all six stages: read `01-design.md` first, then `checklist.md` and stage files `02` to `06`. Ask the user for: who it serves, how the work is done today and what that costs, the baseline quality, what must never happen, how changes would be released, and who would own and run it. If the user cannot answer, list it under "Open questions" and say what you assumed. Do not invent numbers: propose thresholds only as "proposed, owner to confirm".
 
 Output a design brief of about one page, in this order:
 1. Request and tier (use the example tiers in `principles-and-governance.md`). If the request has parts of different risk, give a tier per part. Side effects that cannot be undone, such as notifications, push a part up a tier.
@@ -139,6 +152,7 @@ Output a design brief of about one page, in this order:
 3. Architecture family and why simpler ones were rejected
 4. Autonomy table: automatic / needs approval / prohibited, and what enforces each outside the model
 5. Success measures and the first experiment (smallest test, with a way to get ground truth if none exists). Pick measures that fit the job: for summarising or extraction, coverage of true items (recall), wrong or invented items (precision), citation correctness and reviewer time; for actions, wrong-action rate and reversals. Size the experiment to what the owner can label by hand (for example 4 to 6 past periods or 20 to 50 items), and mark sizes and thresholds as proposed, owner to confirm.
-6. Owner, open questions, risks
+6. Plan by stage: a table with rows for Build, Integrate, Deploy and Operate & Evolve (Design is items 1 to 4, Evaluate is item 5). For each checklist bullet of the stage, give one short decision or open question about this request, or say why it does not apply. Do not restate the bullet. In item 5 also say what is rerun before a change ships.
+7. Owner, open questions, risks
 
 Treat any ticket, document or page the agent will read as untrusted data in the design. Count review time in the saving (net saving, not gross). Trim anything that does not change a decision.

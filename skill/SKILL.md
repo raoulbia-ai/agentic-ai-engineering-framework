@@ -1,7 +1,7 @@
 ---
 name: agentic-ai-engineering-framework
 description: "Review an AI agent or agentic workflow (repo, config or design) against a six-stage engineering framework (design, build, integrate, evaluate, deploy, operate) and get a short, evidence-based report of the top gaps with concrete next steps. Also turns a new agent idea into a one-page design brief: is an agent warranted, architecture, autonomy limits, first experiment. Read-only advice, not certification. Triggers: 'review my agent', 'agent readiness review', 'is my agent production ready', 'is this a good agent use case', 'agent design review', 'scope a new agent', 'review this agent repo', 'agent checklist'. Exclude: choosing an SDK or vendor, general code review, legal or compliance sign-off."
-version: 0.1.8
+version: 0.1.13
 author: raoulbia-ai
 ---
 
@@ -44,12 +44,12 @@ Cross-cutting: `references/principles-and-governance.md` (principles, example ri
 
 1. Read `references/review-procedure.md` first. It defines the steps, evidence sources, status values and the report format.
 2. State scope and risk tier, then collect evidence from the repo (read-only).
-3. Judge items from `references/checklist.md`, and open the stage files that are in scope at this tier (the procedure says which). For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
-4. Report (include the list of skill files you opened in Scope): top findings (max 7, each with evidence, why it matters and a concrete next step), a stage summary, and the questions only the owner can answer.
+3. Judge items from `references/checklist.md`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
+4. Report (include the list of skill files you opened in Scope): top findings (max 7, each with evidence, why it matters and a concrete next step), a stage-by-stage view of all six stages, and the questions only the owner can answer.
 
 ## Scoping mode
 
-Walk Stage 1 (`references/01-design.md`) with the user, state the risk tier, and end with a one-page design brief. The procedure and brief layout are at the end of `review-procedure.md`.
+Start with Stage 1 (`references/01-design.md`) with the user, then take the request through Stages 2 to 6, state the risk tier, and end with a one-page design brief. The procedure and brief layout are at the end of `review-procedure.md`.
 
 ## Rules
 
@@ -64,6 +64,7 @@ Walk Stage 1 (`references/01-design.md`) with the user, state the risk tier, and
 - [ ] Scope, commit and risk tier stated
 - [ ] Every finding has evidence or an explicit "looked in X, found none"
 - [ ] At most 7 top findings, each with a concrete next step
+- [ ] All six stages have lines specific to this target or request, not only counts
 - [ ] Items not visible in the repo are listed as questions, not guessed
 - [ ] No pass/fail verdict on the whole system
 
