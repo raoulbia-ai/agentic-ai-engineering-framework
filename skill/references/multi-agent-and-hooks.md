@@ -2,6 +2,15 @@
 
 Extra checks for reviews of agent teams, capabilities and anything with hooks or lifecycle scripts. These apply the framework's Stage 2, 3 and 6 ideas to artefacts the stage files do not name directly.
 
+## Does the team earn its keep?
+
+Ask this first. It is the Simplicity and Evidence-over-demos test for teams of agents.
+
+- What does each agent add that one agent, or the same agents working separately, would not? Look for a comparison (single agent, parallel, coordinated) and read its results.
+- What is the cost multiple (calls, tokens, time) over one agent, and does the measured gain justify it for the stated use?
+- Do challenger, critic or verifier roles change outcomes (revisions, rejected outputs, measured differences), or only add text?
+- If no comparison exists, say so and recommend the smallest one that would settle it.
+
 ## Review the right unit
 
 If a manifest (capability, bundle, catalog entry) lists agents, skills, steering and hooks, review them as one system. Check that the manifest includes everything the agents reference, and that lifecycle labels (experimental, production) are consistent across the parts.
