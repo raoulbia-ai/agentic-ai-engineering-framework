@@ -76,7 +76,7 @@ Read the design decision points first: orchestration or loop code, agent registr
 | Principle | Test |
 |---|---|
 | Simplicity | Name the simplest credible alternative (fewer agents, a fixed workflow, one model call, a smaller model, no agent). Does evidence in the target show the current design beats it on quality, cost or latency? If results files exist, read them and quote the measured gain and the cost multiple. No comparison = partly at most. The target's own results showing little gain at a large cost multiple = fails. |
-| Proportionality | Is the design bigger than the task needs: more agents, autonomy, model size, cycles or cost than the job and its risk call for? Judge the size of the design here; missing controls belong under Enforce outside the model. |
+| Proportionality | Is the design bigger than the task needs: more agents, autonomy, model size, cycles or cost than the job and its risk call for? Judge the size of the design here; missing or over-broad controls and permissions belong under Enforce outside the model. |
 | Evidence over demos | Are quality claims backed by results against a baseline, repeated runs or held-out cases? Demos, sample outputs, test counts and README claims are not results. |
 | Enforce outside the model | Which invariants rely on prompts alone? Detail comes from the checklist in 4b. |
 | Bounded autonomy | Are the may / must-not / stop rules on by default, or only when a user opts in? Unbounded by default = partly at most. |
@@ -148,13 +148,13 @@ Design as built: <architecture family, agents and roles, model(s), autonomy, mai
 
 Every principle with the verdict "fails" is also a top finding. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" is also a top finding. If there are more than 7 issues, keep the top 7 and put the rest in a short "Additional findings" list (one line each, with evidence). Low-severity items go there by default.
 
-Severity examples: High = a role described as read-only or "never edits" that holds write or shell tools with nothing outside the model blocking it; an approval that exists only in the UI while the server applies whatever is sent; secrets copied into plaintext config. Medium = the same role boundary where the runtime prompts per call (a control that depends on the user not auto-approving); an approval enforced by the server but not bound to what was shown. Low = missing hygiene such as no CI lint. For a local single-user tool, an approval that is confirmed in the UI and CSRF-protected on the server, but not bound to what was shown, is Medium at most; it is High only if the action is irreversible or reaches shared systems with no other check.
+Severity: rate findings, principles and stages by one test: how likely is this to cause harm, wasted effort or an unnoticed failure in this system?
 
-Principle examples: High = the target's own results show little gain over a simpler design at a large cost multiple, with nothing recording that the cost was accepted. Medium = extra agents, autonomy or a larger model with no comparison where cost or latency matters; quality claims with no results behind them.
+- High: a consequential action or sensitive data is not controlled outside the model; a critical invariant has no test; a system that decides or writes has no evaluation; a released change with external effects cannot be undone or reconciled, or the owner could not notice that quality or cost has degraded; or the target's own results show little gain over a simpler design at a large cost multiple, with nothing recording that the cost was accepted.
+- Medium: a control exists but is weak (prompt-only, untested, dependent on the user not auto-approving each call, or not bound to what was shown), or a larger design or a quality claim has no results behind it where cost, latency or quality matters.
+- Low: missing hygiene that does not change risk much.
 
-Rate every stage by the same test: how likely is it to cause harm, wasted effort or an unnoticed failure for this system? For example, High can also be no way to undo or reconcile a released change with external effects, or no way for the owner to notice that quality or cost has degraded.
-
-Severity guide: High = a consequential action or sensitive data is not controlled outside the model, or a critical invariant has no test, or there is no evaluation at all for a system that decides or writes. Medium = a control exists but is untested or prompt-only. Low = missing hygiene that does not change risk much.
+A weak control is High when the action it guards is irreversible or reaches shared systems with no other check; say why in one line.
 
 ## 6. Quality bar for the report
 
