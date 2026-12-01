@@ -111,10 +111,19 @@ For multi-agent systems, hooks and lifecycle scripts, also use `multi-agent-and-
 
 ## 5. Report
 
-Keep it short. Findings first, ordered by impact, not by stage.
+Keep it short. Start with the "Read this first" block exactly as written, then the summary; findings come next, ordered by impact, not by stage.
 
 ```
 # Agent review: <target>
+
+> **Read this first.** An experimental AI review skill produced this report by applying the Agentic AI Engineering Framework to the repository. It is shared to show what a framework-based review brings to the surface. It is not an assessment, an audit or a sign-off.
+> - **Nothing was run.** Every finding comes from reading the code, so treat each one as something to confirm, not a proven defect.
+> - **Only this repository was seen.** Connected services, deployed configuration and wikis were not available. Anything that may live there is listed as a question, not counted as a gap.
+> - **Ratings are judgement calls.** Severities and stage counts can shift between runs of the skill. Use them to decide what to discuss first, not as a score.
+
+## Summary
+<one paragraph for someone who will not read the rest: your overall judgement, going through the five principles in plain words, then the one or two things that matter most and what to do first. No file names, code, acronyms or technical terms. Write it last; it says nothing the report does not support>
+
 Scope: <what was reviewed, commit, what was not>
 Skill files opened: <list the stage files and other references you opened; if the tier required one and you did not open it, say so>
 Risk tier: <low|medium|high> because <one line>
@@ -127,6 +136,7 @@ Design as built: <architecture family, agents and roles, model(s), autonomy, mai
 
 ## Top findings (max 7)
 1. [High] <finding in one sentence>
+   Principle: <exactly one of the five principles, or "none" and the stage>
    Evidence: <path:line or quote>
    Why it matters: <one sentence>
    Next step: <one concrete action>
