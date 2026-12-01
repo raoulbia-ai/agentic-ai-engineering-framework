@@ -40,7 +40,7 @@ Look in these places before judging. Search broadly first, read second.
 | Design | README, design docs, agent definition files (purpose, non-goals), ticket links, `catalog-info.yaml` |
 | Build | agent/prompt files, tool definitions and schemas, control loop code, config for model and budgets, memory or state code, retry logic |
 | Integrate | MCP or API configs, credential handling (`.env.example`, secret managers), permission scopes, input/output validation, sandboxing |
-| Evaluate | `tests/`, eval datasets, golden files, CI jobs, benchmark scripts, red-team notes |
+| Evaluate | `tests/`, evaluation datasets, golden files, CI jobs, benchmark scripts, red-team notes |
 | Deploy | Dockerfile, pipelines, version pinning, release notes, rollback docs, environment separation |
 | Operate | logging/tracing code, dashboards, alerts, runbooks, owner fields, retention settings, retirement notes |
 
@@ -51,7 +51,7 @@ Run at least one search for every stage in scope.
 | Stage | Looking for | Search for |
 |---|---|---|
 | Simplicity | Comparisons with simpler designs | `ablation`, `compared`, `vs`, `single`, `baseline`, experiment or results folders |
-| Evidence | Results behind quality claims | eval results, repeated runs, score files, cost or latency tables, benchmark numbers in docs |
+| Evidence | Results behind quality claims | evaluation results, repeated runs, score files, cost or latency tables, benchmark numbers in docs |
 | Design | Value, baseline, alternatives, owner | `baseline`, `why`, `non-goal`, `success`, `metric`, `owner`, `CODEOWNERS` |
 | Build | Write or execute capability | file writes, commands, deletions, state-changing API calls, MCP tool names |
 | Build | Approval gates | `approve`, `confirm`, `human`, `review`, `dry.?run`, `draft` |
@@ -59,7 +59,7 @@ Run at least one search for every stage in scope.
 | Build | Model choice, context, state, memory | model names and config, `prompt`, `memory`, `state`, `context`, `version` |
 | Integrate | Untrusted input handling | `untrusted`, `sanitize`, `escape`, `inject`, `treat .* as data` |
 | Integrate | Secrets | `token`, `secret`, `password`, `.env`, file-permission settings, `gitignore` |
-| Evaluate | Evaluation | `eval`, `golden`, `benchmark`, `tests/`, CI job names |
+| Evaluate | Evaluation | evaluation or evals folders, `golden`, `benchmark`, `tests/`, CI job names |
 | Deploy | Release and rollback | `release`, `rollback`, `canary`, `migrat`, lockfiles, pipeline files, changelog |
 | Operate | Logging and audit | `audit`, `log`, `trace`, `redact` |
 | Operate | Monitoring, cost, fallback | `metric`, `latency`, `cost`, `usage`, `fallback`, `alert` |
