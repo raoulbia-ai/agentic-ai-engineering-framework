@@ -67,6 +67,8 @@ Run at least one search for every stage in scope.
 
 Duplicated files (for example the same `AGENTS.md` copied into many agent folders, or v2/v3 content directories): review one copy and the newest version, confirm the others are identical with a diff, and report differences only.
 
+Before judging, list every consequential path: each action with side effects (write, delete, send, execute, spend), how it is reached (entry points, other agents), who or what approves it, what the approver is shown, and which identity it runs as. Read each path end to end, from the request to the executed call, and mark it read. A path not read is "can't tell", not "holds".
+
 ## 4. Judge the principles, then each checklist item
 
 ### 4a. Principles
@@ -80,6 +82,8 @@ Read the design decision points first: orchestration or loop code, agent registr
 | Evidence over demos | Are quality claims backed by results against a baseline, repeated runs or held-out cases? Demos, sample outputs, test counts and README claims are not results. |
 | Enforce outside the model | Which invariants rely on prompts alone? Detail comes from the checklist in 4b. |
 | Bounded autonomy | Are the may / must-not / stop rules on by default, or only when a user opts in? Unbounded by default = partly at most. |
+
+Before a "holds", state in one line the claim it rests on (for example "a person approves exactly what runs, as themselves") and cite where the code makes each part true. If any part is not shown, the verdict is "partly".
 
 For a library or framework, judge the design it ships and recommends (defaults, examples, docs), not every possible use.
 
