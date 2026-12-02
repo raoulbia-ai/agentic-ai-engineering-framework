@@ -54,6 +54,10 @@ For example, a team might tier its systems as follows. Adapt the tiers to your o
 
 If two tiers seem to fit, apply the higher. A human approval step lowers the tier only if it is enforced outside the model and the approver can see what will happen.
 
+### Applying the Principles
+
+A well-controlled system can still be the wrong design. In a review, judge the system against each of the five principles, with evidence, before working through the checklist. In a new design, show how each principle is applied. A stated reason or a README claim is a claim, not evidence: only results count, such as a measured comparison with a simpler alternative, repeated runs or held-out cases.
+
 ## Governance as a Continuous Engineering Discipline
 
 Governance is not a separate lifecycle stage. It influences decisions throughout the lifecycle by establishing what an agent may do, under what conditions and with what accountability.
