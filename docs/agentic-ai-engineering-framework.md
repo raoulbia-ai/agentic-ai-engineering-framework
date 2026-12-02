@@ -2,7 +2,7 @@
 
 A practical, technology-agnostic framework for engineering agentic AI systems, from initial problem discovery through production operation and continuous improvement.
 
-📄 **[Download the designed PDF version](agentic-ai-engineering-framework.pdf)** (20 pages, with diagrams and a printable checklist).
+📄 **[Download the designed PDF version](agentic-ai-engineering-framework.pdf)** (23 pages, with diagrams, a review evidence guide and a printable checklist).
 
 The framework organizes the discipline into six interconnected stages, providing guidance on key decisions, engineering patterns, trade-offs, governance considerations and common pitfalls. Use it as a guide when scoping a new agent or workflow, or as a reference when reviewing an existing one.
 
@@ -34,6 +34,55 @@ flowchart LR
 
 The stages are engineering concerns, not a rigid waterfall. Small projects may move through several stages in a single iteration. Evaluation begins with requirements and continues throughout development; production findings can challenge earlier assumptions.
 
+---
+
+## Reviewing an Existing System: Where to Find the Evidence
+
+The six stages are engineering concerns, not parts of the code. Few systems have a folder called "evaluate" or a file called "operate", and a team that never considered a stage will have built nothing for it. A review therefore does not wait for a stage to appear. For each stage, it asks that stage's questions, looks where the answers usually live and records what it finds, including nothing. This is the procedure the framework's review skill follows.
+
+A review proceeds in four steps:
+
+1. **Set the risk tier.** It decides how deeply each stage is examined (see [Risk Tiers](#risk-tiers-how-much-rigour-a-system-needs)).
+2. **Collect evidence stage by stage.** Use the table below to find where evidence usually lives, then read what you find.
+3. **Judge the [principles](#foundational-principles)** using the evidence from all stages combined. Evidence found under one stage often decides a principle: a missing comparison with a simpler design (Design) decides Simplicity; an approval gate the model cannot bypass (Build) supports Enforce outside the model.
+4. **Record each checklist item** as Met, Partial, Missing, Can't tell or N/A.
+
+| Stage | What you are looking for | Where it usually lives | Useful search terms | Principles it mostly informs |
+|---|---|---|---|---|
+| 1. Design | Intended value, baseline, simpler alternatives, purpose, non-goals, autonomy, success thresholds, accountable owner | README, design and architecture docs, agent definitions or system prompts, linked tickets, service catalog or ownership metadata | `baseline`, `why`, `alternative`, `non-goal`, `out of scope`, `success`, `metric`, `threshold`, `owner` | Simplicity, Proportionality, Bounded autonomy |
+| 2. Build | Model choice, control loop, tool contracts and side effects, approval gates, budgets and stop rules, state and memory, retry safety | Agent and prompt files, tool definitions and schemas, orchestration or loop code, model configuration, state or memory code, retry logic | `approve`, `confirm`, `human`, `dry run`, `draft`, `max_`, `budget`, `timeout`, `retry`, `limit`, `stop`, `state`, `memory`, `checkpoint`, `idempot` | Enforce outside the model, Bounded autonomy, Simplicity |
+| 3. Integrate | Identities and permission scopes, read/write separation, secret handling, environment isolation, handling of untrusted input | Connector or MCP configuration, API clients, authentication middleware, credential handling (example env files, secret-store references), sandbox settings, input/output validation | `token`, `secret`, `password`, `scope`, `permission`, `role`, `tenant`, `sandbox`, `untrusted`, `sanitize`, `validate`, `verify` | Enforce outside the model |
+| 4. Evaluate | Private evaluation cases, adversarial cases, repeated runs, baselines, acceptance thresholds, regression tests for controls | Test folders, evaluation datasets, golden files, benchmark scripts and results, CI job definitions, red-team notes | `eval`, `golden`, `benchmark`, `baseline`, `threshold`, `red team`, `adversarial`, `inject`, `bypass` | Evidence over demos, Simplicity |
+| 5. Deploy | Identifiable versions, release checks, staged rollout, rollback, handling of in-flight work and completed side effects | Container files, deployment manifests, pipelines, lockfiles, version files, changelogs, release and rollback notes | `release`, `version`, `pin`, `lock`, `canary`, `staging`, `rollback`, `migrat`, `flag` | Bounded autonomy (deployment switches), Proportionality |
+| 6. Operate & Evolve | Quality, safety and cost monitoring; audit records; redaction; incident response; hooks; feedback into evaluation; retirement | Logging and tracing code, metric definitions, dashboard and alert configuration, runbooks, hook and lifecycle scripts, retention settings | `log`, `audit`, `trace`, `redact`, `metric`, `alert`, `SLO`, `cost`, `usage`, `fallback`, `runbook`, `incident`, `hook`, `feedback`, `deprecat` | Evidence over demos, Enforce outside the model |
+
+Two principles need a search of their own, because their evidence usually sits in results rather than code:
+
+| Principle | What you are looking for | Useful search terms |
+|---|---|---|
+| Simplicity | A measured comparison of the chosen design with a simpler one (fewer agents, a fixed workflow, a single model call, a smaller model) | `ablation`, `compared`, `vs`, `single`, `baseline`, experiment or results folders |
+| Evidence over demos | Results behind quality claims: repeated runs, held-out cases, score files, cost or latency tables | Evaluation results, score or report files, benchmark numbers quoted in docs |
+
+Search terms only tell you where to read. A match does not show that a control works, and a single search that finds nothing does not show that it is absent. Read the code or results before recording a status.
+
+### When the search finds nothing
+
+Finding nothing is a result, not a reason to skip the stage. Record it as follows:
+
+| What you found | Record as | Why |
+|---|---|---|
+| Searched the places it should be and found nothing, and the risk tier expects it | **Missing** | The absence is the finding |
+| It would live somewhere you cannot see (deployed configuration, dashboards, a wiki, another repository) | **Can't tell**, and ask the owner | Not seeing something is not the same as it not existing |
+| Not relevant at this risk tier or for this design | **N/A**, with a short reason | Proportionality: a low-risk helper does not need staged releases |
+| Documentation says it exists, but no code or results show it | A **claim**: Partial at most, or Can't tell | A stated control is not evidence |
+| It exists only as an instruction in a prompt | **Partial** | The model can be talked around it |
+
+### Trace the consequential paths
+
+Before judging controls, list every action with side effects (write, delete, send, execute, spend). For each one, record how it is reached, who or what approves it, what the approver is shown and which identity it runs as. Read each path from the request to the executed call. A path that was not read is "can't tell", not "holds".
+
+---
+
 ## Foundational Principles
 
 - **Simplicity:** Choose the simplest architecture that satisfies the requirements. Additional tools, models, agents and orchestration must earn their place.
@@ -42,40 +91,9 @@ The stages are engineering concerns, not a rigid waterfall. Small projects may m
 - **Enforce outside the model:** Permissions and safety invariants need controls the model cannot talk its way around.
 - **Bounded autonomy:** Define what an agent may do, what it must not do and when it must stop or escalate.
 
-### Risk Tiers
-
-For example, a team might tier its systems as follows. Adapt the tiers to your own risk appetite and regulation; the point is to decide depth of controls deliberately.
-
-| Example tier | Typical signs | Suggested depth |
-|---|---|---|
-| Low | Read-only or advisory, local use, no sensitive data | Define purpose and non-goals, a basic evaluation, simple logging |
-| Medium | Writes to internal systems or drafts for human approval, internal data | All stages, with enforced approvals, scoped credentials, a private evaluation suite and an accountable owner |
-| High | External or irreversible actions, money, production systems, personal or customer data, multi-tenant | All stages in full, including adversarial testing, staged release, incident response and audit records |
-
-If two tiers seem to fit, apply the higher. A human approval step lowers the tier only if it is enforced outside the model and the approver can see what will happen.
-
 ### Applying the Principles
 
-A well-controlled system can still be the wrong design. In a review, judge the system against each of the five principles, with evidence, before working through the checklist. In a new design, show how each principle is applied. A stated reason or a README claim is a claim, not evidence: only results count, such as a measured comparison with a simpler alternative, repeated runs or held-out cases.
-
-## Governance as a Continuous Engineering Discipline
-
-Governance is not a separate lifecycle stage. It influences decisions throughout the lifecycle by establishing what an agent may do, under what conditions and with what accountability.
-
-Design establishes autonomy, data access and acceptable risk; build and integration turn those boundaries into technical controls; evaluation tests their effectiveness; deployment and operation enforce, monitor and reassess them.
-
-Four related disciplines answer different questions:
-
-| Discipline | Fundamental question |
-|---|---|
-| Governance | Who decides, who is accountable, and what rules apply? |
-| Risk management | What could go wrong, and is that risk acceptable? |
-| Security | How are the system, its data and its actions protected? |
-| Assurance | What evidence demonstrates that requirements are satisfied? |
-
-A read-only research assistant does not require the same controls as an agent authorized to execute financial transactions. 
-
-**Example — refund authorization:** If an agent must never issue a refund without authorization, design defines its authority to recommend but not independently execute refunds; implementation separates draft and commit and enforces authorization outside the model; evaluation tests bypass attempts; deployment requires those tests to pass; operation monitors and audits executed refunds. A single governance requirement becomes a concrete engineering constraint throughout the lifecycle.
+A well-controlled system can still be the wrong design. In a review, judge the system against each of the five principles, with evidence, before working through the checklist. In a new design, show how each principle is applied. A stated reason or a README claim is a claim, not evidence: only results count, such as a measured comparison with a simpler alternative, repeated runs or held-out cases. [Reviewing an Existing System](#reviewing-an-existing-system-where-to-find-the-evidence) explains where to look for that evidence, stage by stage.
 
 ---
 
@@ -481,3 +499,70 @@ Use when scoping or reviewing an agent; apply items according to risk and comple
 - [ ] Hooks and lifecycle scripts are reviewed, tested and versioned, and cannot silently bypass a control.
 - [ ] Consequential actions are auditable; incident response and retirement responsibilities are clear.
 - [ ] Production failures feed back into evaluation; ongoing value and risk are reassessed.
+
+---
+
+## Risk Tiers: How Much Rigour a System Needs
+
+The risk tier is the first decision in a review and in a new design. It answers one practical question: how much rigour does this system need? A read-only helper and an agent that changes production systems should not be held to the same bar, and the tier is what keeps them apart. The framework's review skill states the tier, with a one-line reason, before it judges anything else.
+
+| Example tier | Typical signs | What the framework expects | How a review applies it |
+|---|---|---|---|
+| Low | Read-only or advisory, local use, no sensitive data | Purpose and non-goals, a basic evaluation, simple logging | All six stages at a glance, one line per checklist item. Items beyond the tier (service-level objectives, staged release, red-teaming) are N/A, not Missing |
+| Medium | Writes to internal systems or drafts for human approval, internal data | All stages, with enforced approvals, scoped credentials, a private evaluation suite and an accountable owner | All six stages at the same depth; none is summarised away |
+| High | External or irreversible actions, money, production systems, personal or customer data, multi-tenant | All stages in full, including adversarial testing, staged release, incident response and audit records | All stages in full detail, with every consequential path traced from request to executed call |
+
+These are example tiers. If your organization has its own scheme, use it and say which one the review used.
+
+### Setting the tier
+
+- **Ask the owner first.** If that is not possible, infer the tier from what the system can do and say that it was inferred.
+- **If two tiers fit, take the higher**, but only when the higher tier's signs are actually present in the system. That something could be misused is not a sign.
+- **A human approval step lowers the tier only if it holds up.** It must be enforced outside the model, and the approver must see exactly what will run. An approval screen that shows one of several pending changes, or a prompt that asks the model to wait for approval, does not lower the tier.
+- **Local, single-user tools** (running on the user's own machine, with no shared state and no deployment) are reviewed more lightly at Deploy and Operate. Those stages reduce to three questions: how is it versioned, how would the user notice it misbehaving, and who owns it?
+
+### What the tier changes
+
+The tier decides how deep each stage goes and whether a gap counts as Missing or N/A. Each gap the review finds is then rated with one test: how likely is it to cause harm, wasted effort or an unnoticed failure in this system?
+
+| Severity | Typical examples |
+|---|---|
+| High | A consequential action or sensitive data is not controlled outside the model; a system that decides or writes has no evaluation; a change with external effects cannot be undone or reconciled; the system's own results show little gain over a simpler design at a large cost |
+| Medium | A control exists but is weak (prompt-only, untested, or not bound to what the approver saw); a larger design or a quality claim has no results behind it where cost or quality matters |
+| Low | Missing hygiene that does not change the risk much |
+
+A weak control is rated High when the action it guards is irreversible or reaches shared systems with no other check.
+
+---
+
+## Governance: Where It Shows Up in a Review
+
+Governance is not a separate stage, and the review does not ask for a separate governance document. Governance is the set of decisions about what an agent may do, under what conditions and who answers for it. The framework turns those decisions into things that can be checked in the system itself, and the review checks them stage by stage.
+
+Four related disciplines ask different questions. Each one maps to a part of the review:
+
+| Discipline | Question it asks | Where the review checks it | What the report shows |
+|---|---|---|---|
+| Governance | Who decides, who is accountable, and what rules apply? | Design: purpose, non-goals, autonomy and an accountable owner. Operate & Evolve: who owns incidents and retirement | Owner gaps, and the questions only the owner can answer |
+| Risk management | What could go wrong, and is that risk acceptable? | The risk tier at the start, the severity of each finding and the Proportionality principle | The tier and its reason; findings ranked High, Medium or Low |
+| Security | How are the system, its data and its actions protected? | Build and Integrate: approval gates, identities, secrets and untrusted input; tracing each consequential path | The Enforce outside the model and Bounded autonomy verdicts |
+| Assurance | What evidence shows the requirements are met? | Evaluate: private cases, repeated runs and baselines; the rule that a claim is not evidence | The Evidence over demos verdict; claims marked "not verified" |
+
+### One rule, followed through every stage
+
+A governance rule only holds if every stage does its part. Take the rule "the agent must never issue a refund without authorization":
+
+| Stage | What the team builds | What the review looks for |
+|---|---|---|
+| Design | The agent may recommend refunds but not issue them; this is written down as a non-goal | The non-goal stated, and the refund tool either absent from the agent's tools or gated |
+| Build | Drafting and committing a refund are separate steps; commit requires an approval checked in code | The approval check in code, bound to the exact refund the approver was shown |
+| Integrate | The agent's credentials cannot call the refund service directly | Scoped credentials and separation of read and write access |
+| Evaluate | Tests that try to get a refund through without approval | Bypass tests that exist and run before each release |
+| Deploy | A release is blocked unless those tests pass | The release check that enforces it |
+| Operate & Evolve | Every executed refund is recorded and monitored | Audit records, and an alert for any refund without a matching approval |
+
+If any row is missing, the rule is only as strong as the model's willingness to follow its prompt. The review reports that gap under Enforce outside the model.
+
+### What the review does not do
+
+A review gives questions and evidence, not certification. It does not give the system a pass or fail verdict, and it does not replace legal, compliance or security sign-off. It shows where the gaps are, how much they matter at this tier, and what only the owner can answer.
