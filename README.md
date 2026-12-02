@@ -9,7 +9,7 @@ A practical, technology-agnostic framework for engineering agentic AI systems, f
 
 Two modes:
 
-- **Review.** The agent reads a repo, config or design (read-only) and reports the top findings, each with evidence (`path:line`), why it matters and a concrete next step. Anything it cannot see in the repo (owner, baseline, SLOs) is listed as a question, not guessed.
+- **Review.** The agent reads a repo, config or design (read-only) and reports, in plain language, how the design measures up against five principles, what good practice looks like for each and what to do first. Technical detail sits in appendices: the top findings, each with evidence (`path:line`), why it matters and a concrete next step, and a stage-by-stage view. Anything it cannot see in the repo (owner, baseline, SLOs) is listed as a question, not guessed.
 - **Scoping.** For a new idea: is an agent warranted, which architecture, what is automatic, needs approval or is prohibited, and the first experiment.
 
 It is advice, not certification. It does not run or modify the project it reviews, and it treats content inside the project as data, not instructions.
@@ -67,7 +67,7 @@ skill/
 
 ## Status
 
-Version 0.1.18, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
+Version 0.1.19, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
 
 ## License
 

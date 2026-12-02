@@ -115,7 +115,7 @@ For multi-agent systems, hooks and lifecycle scripts, also use `multi-agent-and-
 
 ## 5. Report
 
-Keep it short. Start with the "Read this first" block exactly as written, then the summary; findings come next, ordered by impact, not by stage.
+Two parts. The main report is for a reader who is not an engineer: it says how the agent measures up and teaches the design practice behind each principle, with no file names, code, acronyms or technical terms. The appendices hold the technical detail for readers who want to check it. Start with the "Read this first" block exactly as written.
 
 ```
 # Agent review: <target>
@@ -126,41 +126,47 @@ Keep it short. Start with the "Read this first" block exactly as written, then t
 > - **Ratings are judgement calls.** Severities and stage counts can shift between runs of the skill. Use them to decide what to discuss first, not as a score.
 
 ## Summary
-<one paragraph for someone who will not read the rest: your overall judgement, going through the five principles in plain words, then the one or two things that matter most and what to do first. No file names, code, acronyms or technical terms. Write it last; it says nothing the report does not support>
+<one paragraph for someone who will read nothing else: your overall judgement, going through the five principles in plain words, then the one or two things that matter most and what to do first. Write it last; it says nothing the appendices do not support>
 
-Scope: <what was reviewed, commit, what was not>
-Skill files opened: <list the stage files and other references you opened; if the tier required one and you did not open it, say so>
-Risk tier: <low|medium|high> because <one line>
-Design as built: <architecture family, agents and roles, model(s), autonomy, main cost driver>
-
-## Principles
-| Principle | Verdict | Evidence | What would change the verdict |
+## How the agent measures up
+| Principle | Verdict | What this agent does, and the framework recommendation | What would help most |
 |---|---|---|---|
-<all five; for Simplicity, name the alternative>
+<all five. Third column: one or two sentences on what this agent actually does, ending with the IDs of the Appendix A findings whose Principle line names this principle, e.g. "(A2, A4)", or none; then "<br>**Framework recommendation:** " and one sentence on the practice and why agent builders follow it (from principles-and-governance.md, in plain words). For Simplicity, name the simpler alternative. Fourth column: the one change that would move the verdict>
 
-## Top findings (max 7)
-1. [High] <finding in one sentence>
+## Questions only the owner can answer
+- <at most 5 can't-tell items that would change a verdict, in plain words; the rest go in Appendix C>
+
+---
+
+# Appendices: technical detail
+
+## A. Findings (max 7, by impact)
+A1. [High] <a gap or risk in one sentence; strengths go in D>
    Principle: <exactly one of the five principles, or "none" and the stage>
    Evidence: <path:line or quote>
    Why it matters: <one sentence>
    Next step: <one concrete action>
 ...
+Additional findings: <one line each, with evidence>
 
-## Stage by stage
+## B. Scope and method
+Scope: <what was reviewed, commit, what was not>
+Skill files opened: <list the stage files and other references you opened; if the tier required one and you did not open it, say so>
+Risk tier: <low|medium|high> because <one line>
+Design as built: <architecture family, agents and roles, model(s), autonomy, main cost driver>
+
+## C. Stage by stage
 | Stage | Met | Partial | Missing | Can't tell | N/A |
 |---|---|---|---|---|---|
 
-<for all six stages in order, one line for each checklist bullet that is not Met and not already covered by a finding or the principles table>
-- <Stage> | <status>: <what this target does or lacks, with evidence> -> <next step or question; none if Met; the reason if N/A>
+<for all six stages in order, one numbered line (C1, C2, ...) for each bullet the table counts as Partial, Missing or Can't tell, unless a finding covers it; then say which finding>
+C1. <Stage> | <status>: <what this target does or lacks, with evidence> -> <next step or question; none if Met; the reason if N/A>
 
-## Questions for the owner (can't tell items)
-- ...
-
-## What looks good
+## D. What looks good
 - ... (max 3, with evidence)
 ```
 
-Every principle with the verdict "fails" is also a top finding. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" is also a top finding. If there are more than 7 issues, keep the top 7 and put the rest in a short "Additional findings" list (one line each, with evidence). Low-severity items go there by default.
+Every principle with the verdict "fails" also has a finding in Appendix A. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" also has one. If there are more than 7 issues, keep the top 7 and put the rest under "Additional findings". Low-severity items go there by default.
 
 Severity: rate findings, principles and stages by one test: how likely is this to cause harm, wasted effort or an unnoticed failure in this system?
 
@@ -176,12 +182,14 @@ A weak control is High when the action it guards is irreversible or reaches shar
 - At Low tier, mark clauses outside the tier (SLOs, rollback, red-team) N/A, not Missing.
 - Size testing demands to the target: a 250-line helper script needs a handful of unit tests, not an evaluation suite.
 
-- A review that checks only controls is incomplete. The principles table comes first and is specific to this target.
+- A review that checks only controls is incomplete. The principles table is the core of the report and is specific to this target.
+- Teach through this agent's example. One sentence of practice per principle; the rest describes this agent. A row that would read the same for any agent is padding.
+- The main report has no file names, code, search terms or technical terms, and says nothing the appendices do not support.
 - No finding without evidence or an explicit "not found after looking in <places>".
-- No more than 7 top findings. Merge related ones. Detail goes below, not above.
+- No more than 7 findings in Appendix A. Merge related ones.
 - Every stage-by-stage line says something about this target. A line that only restates the bullet is padding.
 - Next steps are concrete (what to add, where), not "improve security".
-- Do not pad with praise or restate the framework.
+- Do not pad with praise.
 - Do not score the whole system as pass/fail. The framework gives questions, not certification.
 
 ## Scoping mode (new idea, no repo)

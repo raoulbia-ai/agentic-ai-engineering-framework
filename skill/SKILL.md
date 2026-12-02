@@ -1,7 +1,7 @@
 ---
 name: agentic-ai-engineering-framework
-description: "Review an AI agent or agentic workflow (repo, config or design) against a six-stage engineering framework (design, build, integrate, evaluate, deploy, operate) and get a short, evidence-based report of the top gaps with concrete next steps. Also turns a new agent idea into a one-page design brief: is an agent warranted, architecture, autonomy limits, first experiment. Read-only advice, not certification. Triggers: 'review my agent', 'agent readiness review', 'is my agent production ready', 'is this a good agent use case', 'agent design review', 'scope a new agent', 'review this agent repo', 'agent checklist'. Exclude: choosing an SDK or vendor, general code review, legal or compliance sign-off."
-version: 0.1.18
+description: "Review an AI agent or agentic workflow (repo, config or design) against a six-stage engineering framework (design, build, integrate, evaluate, deploy, operate) and get a plain-language report on how its design measures up against five principles, with the top gaps, evidence and next steps in appendices. Also turns a new agent idea into a one-page design brief: is an agent warranted, architecture, autonomy limits, first experiment. Read-only advice, not certification. Triggers: 'review my agent', 'agent readiness review', 'is my agent production ready', 'is this a good agent use case', 'agent design review', 'scope a new agent', 'review this agent repo', 'agent checklist'. Exclude: choosing an SDK or vendor, general code review, legal or compliance sign-off."
+version: 0.1.19
 author: raoulbia-ai
 ---
 
@@ -40,14 +40,14 @@ Cross-cutting: `references/principles-and-governance.md` (principles, example ri
 - **Bounded autonomy:** what the agent may do, must not do, and when it stops or escalates.
 - **Enforce outside the model:** permissions and safety invariants need controls the model cannot talk its way around.
 
-In a review, give each principle a verdict with evidence before judging the checklist. In a design brief, show how each one is applied. A stated reason or a README claim is a claim; only results are evidence.
+In a review, give each principle a verdict with evidence before judging the checklist; the report teaches the practice behind each one through this agent's example. In a design brief, show how each one is applied. A stated reason or a README claim is a claim; only results are evidence.
 
 ## Review mode
 
 1. Read `references/review-procedure.md` first. It defines the steps, evidence sources, status values and the report format.
 2. State scope and risk tier, then collect evidence from the repo (read-only).
 3. Judge the five principles first (the procedure gives a test for each), then items from `references/checklist.md`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
-4. Report (include the list of skill files you opened in Scope): a plain-language summary, a principles table, top findings (max 7, each with its principle, evidence, why it matters and a concrete next step), a stage-by-stage view of all six stages, and the questions only the owner can answer.
+4. Report in two parts. Main report, for a non-engineer: a plain-language summary, the principles table (for each principle, what this agent does and the framework recommendation) and the questions only the owner can answer. Appendices, for those who want to check: findings (max 7, each with its principle, evidence, why it matters and a concrete next step), scope and method (including the skill files you opened), all six stages, and what looks good.
 
 ## Scoping mode
 
@@ -66,7 +66,8 @@ Start with Stage 1 (`references/01-design.md`) with the user, then take the requ
 - [ ] Scope, commit, risk tier and the design as built stated
 - [ ] All five principles have a verdict with evidence specific to this target
 - [ ] Every finding has evidence or an explicit "looked in X, found none"
-- [ ] At most 7 top findings, each with a Principle line and a concrete next step
+- [ ] Main report has no file names or code; each principle row states what this agent does and the framework recommendation, with finding IDs
+- [ ] At most 7 findings in Appendix A, each with a Principle line and a concrete next step
 - [ ] All six stages are covered; lines are specific to this target or request
 - [ ] Items not visible in the repo are listed as questions, not guessed
 - [ ] No pass/fail verdict on the whole system
