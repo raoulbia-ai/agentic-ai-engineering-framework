@@ -538,6 +538,30 @@ If any row is missing, the rule is only as strong as the model's willingness to 
 
 ---
 
+## 8. How the Framework Aligns with Vendor Guidance
+
+Several AI vendors have published guidance on building agents. Each covers part of what this framework covers, and they agree on the same principles. The table shows where. It shows that the framework is consistent with them, not that any vendor endorses it.
+
+| Principle | What vendor guidance says |
+|---|---|
+| Simplicity | Anthropic recommends "finding the simplest solution possible, and only increasing complexity when needed". OpenAI recommends to "maximize a single agent's capabilities first", since "often a single agent with tools is sufficient". |
+| Proportionality | OpenAI rates each tool low, medium or high risk, by write access, reversibility, permissions and financial impact, and uses the rating to decide when to pause or escalate. AWS's Agentic AI Security Scoping Matrix sets out four scopes, from no agency to full agency, and its controls grow stronger at each one. |
+| Evidence over demos | OpenAI advises setting up evals to establish a performance baseline before changing models. Anthropic advises adding complexity "only when it demonstrably improves outcomes", and "extensive testing in sandboxed environments". Microsoft's taxonomy of agent failure modes is built from red-teaming real systems. |
+| Enforce outside the model | Google calls purely reasoning-based security "insufficient" and puts a deterministic policy engine in front of the agent's actions. OpenAI layers rules-based guardrails, such as blocklists and regex filters, with model-based ones. Microsoft found that bypassing human approval was the most consistently exploited failure in a year of red-teaming. So approval steps must be built to resist attack, not merely exist. |
+| Bounded autonomy | Google: agents "must have well-defined human controllers, their powers must be carefully limited, and their actions and planning must be observable". OpenAI hands over to a human when retry limits are exceeded or before sensitive or irreversible actions. Anthropic recommends stopping conditions, such as a maximum number of iterations. |
+
+Most of this guidance deals with one concern, such as design patterns or security. This framework brings the principles together across six lifecycle stages. It scales rigour by risk tier, and the skill checks a real system for evidence that each principle holds.
+
+Sources:
+
+- Anthropic, [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) (December 2024)
+- OpenAI, [A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) (2025)
+- Google, [Google's Approach for Secure AI Agents](https://research.google/pubs/an-introduction-to-googles-approach-for-secure-ai-agents/) (May 2025)
+- Microsoft, [Taxonomy of failure modes in AI agents](https://www.microsoft.com/en-us/security/blog/2025/04/24/new-whitepaper-outlines-the-taxonomy-of-failure-modes-in-ai-agents/) (April 2025) and [the 2026 update](https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/)
+- AWS, [Agentic AI Security Scoping Matrix](https://aws.amazon.com/ai/security/agentic-ai-scoping-matrix/)
+
+---
+
 ## Acknowledgement
 
 The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.
