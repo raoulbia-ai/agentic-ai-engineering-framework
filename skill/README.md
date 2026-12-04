@@ -1,6 +1,6 @@
 # Agentic AI Engineering Framework
 
-Review an AI agent or agentic workflow against a practical, technology-agnostic engineering framework with six stages: design, build, integrate, evaluate, deploy, and operate and evolve. The skill reads a repository, configuration or design and explains, in plain language, how it measures up against five design principles and what good practice looks like for each. The most important gaps, each with evidence, why it matters and a concrete next step, are in appendices for readers who want the detail. Anything it cannot see, such as an owner, baseline or service-level objective, is listed as a question rather than guessed.
+Review an AI agent or agentic workflow against a practical, technology-agnostic engineering framework with six stages: design, build, integrate, evaluate, deploy, and operate and evolve. The skill reads a repository, configuration or design and explains, in plain language, how it measures up against five design principles and what good practice looks like for each. The most important gaps, each with why it matters and a concrete next step, are in appendices, with a copy-paste prompt that asks for the code evidence. Anything it cannot see, such as an owner, baseline or service-level objective, is listed as a question rather than guessed.
 
 It also helps scope new work: describe an idea and it produces a one-page design brief covering whether an agent is warranted, which architecture fits, which actions are automatic, need approval or are prohibited, and the first experiment to run.
 
@@ -22,6 +22,10 @@ In Claude Code:
 ```
 /plugin install agentic-ai-engineering-framework --marketplace raoulbia-ai/agentic-ai-engineering-framework
 ```
+
+## Which model
+
+Use the strongest model you have. In side-by-side checks on the same two agent repositories (one run each), Claude Opus 5.5 followed the review steps and report format reliably and found serious gaps that Claude Sonnet 5 missed, such as one approval releasing more actions than the approver was shown, and an agent reused across different users' sessions. Smaller models give shallower reviews and drift from the report format more often.
 
 ## Try it
 

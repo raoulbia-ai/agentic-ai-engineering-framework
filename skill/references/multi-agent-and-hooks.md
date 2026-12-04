@@ -6,10 +6,10 @@ Extra checks for reviews of agent teams, capabilities and anything with hooks or
 
 Ask this first. It is the Simplicity and Evidence-over-demos test for teams of agents.
 
-- What does each agent add that one agent, or the same agents working separately, would not? Look for a comparison (single agent, parallel, coordinated) and read its results.
-- What is the cost multiple (calls, tokens, time) over one agent, and does the measured gain justify it for the stated use?
+- What does each agent visibly do that one agent or a fixed sequence would not: branch, check, reject or work in parallel? Agents that only pass work along in a straight line suggest one agent or a workflow would do.
+- What is the cost multiple (calls, tokens, time) over one agent? If the team compared designs, read the results and quote the measured gain.
 - Do challenger, critic or verifier roles change outcomes (revisions, rejected outputs, measured differences), or only add text?
-- If no comparison exists, say so and recommend the smallest one that would settle it.
+- If no comparison exists, ask the owner rather than counting it as a gap, and recommend the smallest one that would settle it.
 
 ## Review the right unit
 

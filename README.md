@@ -9,7 +9,7 @@ A practical, technology-agnostic framework for engineering agentic AI systems, f
 
 Two modes:
 
-- **Review.** The agent reads a repo, config or design (read-only) and reports, in plain language, how the design measures up against five principles, what good practice looks like for each and what to do first. Technical detail sits in appendices: the top findings, each with evidence (`path:line`), why it matters and a concrete next step, and a stage-by-stage view. Anything it cannot see in the repo (owner, baseline, SLOs) is listed as a question, not guessed.
+- **Review.** The agent reads a repo, config or design (read-only) and reports, in plain language, how the design measures up against five principles, what good practice looks like for each and what to do first. Appendices give the risk tier, the design as built and the top findings in plain words, each with a next step and a copy-paste prompt that asks the agent for the code evidence (`path:line`); another prompt gives the stage-by-stage view. Anything it cannot see in the repo (owner, baseline, SLOs) is listed as a question, not guessed.
 - **Scoping.** For a new idea: is an agent warranted, which architecture, what is automatic, needs approval or is prohibited, and the first experiment.
 
 It is advice, not certification. It does not run or modify the project it reviews, and it treats content inside the project as data, not instructions.
@@ -52,6 +52,10 @@ cp -r skill ~/.kiro/skills/agentic-ai-engineering-framework
 
 Then ask, for example: "review this agent repo against the agentic engineering framework" or "scope a new agent for X".
 
+### Which model
+
+Use the strongest model you have. In side-by-side checks on the same two agent repositories (one run each), Claude Opus 5.5 followed the review steps and report format reliably and found serious gaps that Claude Sonnet 5 missed, such as one approval releasing more actions than the approver was shown, and an agent reused across different users' sessions. Smaller models give shallower reviews and drift from the report format more often.
+
 ### Layout
 
 ```
@@ -67,7 +71,7 @@ skill/
 
 ## Status
 
-Version 0.1.19, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
+Version 0.1.20, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
 
 ## License
 

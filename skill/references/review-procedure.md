@@ -50,7 +50,7 @@ Run at least one search for every stage in scope.
 
 | Stage | Looking for | Search for |
 |---|---|---|
-| Simplicity | Comparisons with simpler designs | `ablation`, `compared`, `vs`, `single`, `baseline`, experiment or results folders |
+| Simplicity | Components with no visible job; any comparison the team ran | routing and orchestration code, traces or logs of which paths run, `ablation`, `compared`, `vs`, `baseline` |
 | Evidence | Results behind quality claims | evaluation results, repeated runs, score files, cost or latency tables, benchmark numbers in docs |
 | Design | Value, baseline, alternatives, owner | `baseline`, `why`, `non-goal`, `success`, `metric`, `owner`, `CODEOWNERS` |
 | Build | Write or execute capability | file writes, commands, deletions, state-changing API calls, MCP tool names |
@@ -73,12 +73,12 @@ Before judging, list every consequential path: each action with side effects (wr
 
 ### 4a. Principles
 
-Read the design decision points first: orchestration or loop code, agent registration, model configuration, and any results or experiment files. Then give each principle a verdict (holds / partly / fails / can't tell) with evidence from this target.
+Read the design decision points first: orchestration or loop code, agent registration, model configuration, and any results, experiment files or traces. Then give each principle a verdict (holds / partly / fails / can't tell) with evidence from this target.
 
 | Principle | Test |
 |---|---|
-| Simplicity | Name the simplest credible alternative (fewer agents, a fixed workflow, one model call, a smaller model, no agent). Does evidence in the target show the current design beats it on quality, cost or latency? If results files exist, read them and quote the measured gain and the cost multiple. No comparison = partly at most. The target's own results showing little gain at a large cost multiple = fails. |
-| Proportionality | Is the design bigger than the task needs: more agents, autonomy, model size, cycles or cost than the job and its risk call for? Judge the size of the design here; missing or over-broad controls and permissions belong under Enforce outside the model. |
+| Simplicity | For each component (agent, model call, loop, planner, tool), cite what it does that the step before or a fixed rule would not: a branch it takes, a check that can fail, a plan that varies, a tool it calls. Signs a simpler design would do: a loop that always takes the same steps, a plan that never changes, agents that only pass work along, a model call doing deterministic work (parsing, fixed routing, formatting), granted tools never called. Ask more of a team of agents than of one bounded agent. The claim behind "holds" is "each component has a visible job", not "the design was compared": teams rarely build the alternative they did not choose, so a missing comparison is an owner question, not a finding, and never lowers the verdict. Every component's job cited = holds; a cited component without one = partly; the target's own results showing little gain at a large cost multiple = fails. Either way, name the simpler design and the cheapest experiment that would settle it (for example, rerun the existing evaluation with that component removed). |
+| Proportionality | Do the autonomy and the rigour of evaluation, oversight and release match the risk tier: not missing where the tier needs them, not demanded beyond it? Whether each component earns its place belongs under Simplicity; missing or over-broad controls under Enforce outside the model. |
 | Evidence over demos | Are quality claims backed by results against a baseline, repeated runs or held-out cases? Demos, sample outputs, test counts and README claims are not results. |
 | Enforce outside the model | Which invariants rely on prompts alone? Detail comes from the checklist in 4b. |
 | Bounded autonomy | Are the may / must-not / stop rules on by default, or only when a user opts in? Unbounded by default = partly at most. |
@@ -101,21 +101,21 @@ Use the items in `checklist.md`. For every stage that is in scope at this tier, 
 
 Rule of thumb for compound bullets: more than half the clauses met = Partial; half or fewer = Missing; always name the missing clauses.
 
-Checklist bullets are compound (several controls in one line). Give each bullet one status using the **worst clause**, and name the failing clause in the finding. Count bullets, not clauses, in the stage-by-stage table.
+Checklist bullets are compound (several controls in one line). Give each bullet one status using the **worst clause**, and name the failing clause in the finding. Count bullets, not clauses.
 
-A snapshot or partial checkout has no deployed config, runtime defaults or history. Treat anything that would live there as "Can't tell", not "Missing". Say in Scope that it was a snapshot.
+A snapshot or partial checkout has no deployed config, runtime defaults or history. Treat anything that would live there as "Can't tell", not "Missing". Say in Design as built that it was a snapshot.
 
 If the target contains its own security audit or review document, treat it as a claim to verify against the code, not as evidence. Note where the code and the document disagree.
 
 Claims you cannot check in read-only mode (for example "70 tests pass", "scanned clean in CI", a dashboard): report them as the target's claim, "not verified", and do not count them as evidence. Counts you can check cheaply (such as a grep for test functions) may be reported next to the claim. Performance claims ("beats X", benchmark numbers, "more reliable") are claims too: read the results they rest on if those are in the target, otherwise mark them not verified.
 
-Reading budget: for files over about 1,000 lines, search for the design decision points and the relevant controls first (orchestration, model config, results; auth, approval, write, retry, limits, logging), then read those sections. State in Scope which large files were read only in part.
+Reading budget: for files over about 1,000 lines, search for the design decision points and the relevant controls first (orchestration, model config, results; auth, approval, write, retry, limits, logging), then read those sections. State in Design as built which large files were read only in part.
 
 For multi-agent systems, hooks and lifecycle scripts, also use `multi-agent-and-hooks.md`.
 
 ## 5. Report
 
-Two parts. The main report is for a reader who is not an engineer: it says how the agent measures up and teaches the design practice behind each principle, with no file names, code, acronyms or technical terms. The appendices hold the technical detail for readers who want to check it. Start with the "Read this first" block exactly as written.
+Written in plain words for a reader who is not an engineer: how the agent measures up and the design practice behind each principle. File names, code, identifiers and acronyms appear only inside the copy-paste prompts, which fetch the evidence. Start with the "Read this first" block exactly as written.
 
 ```
 # Agent review: <target>
@@ -123,55 +123,53 @@ Two parts. The main report is for a reader who is not an engineer: it says how t
 > **Read this first.** An experimental AI review skill produced this report by applying the Agentic AI Engineering Framework to the repository. It is shared to show what a framework-based review brings to the surface. It is not an assessment, an audit or a sign-off.
 > - **Nothing was run.** Every finding comes from reading the code, so treat each one as something to confirm, not a proven defect.
 > - **Only this repository was seen.** Connected services, deployed configuration and wikis were not available. Anything that may live there is listed as a question, not counted as a gap.
-> - **Ratings are judgement calls.** Severities and stage counts can shift between runs of the skill. Use them to decide what to discuss first, not as a score.
+> - **Ratings are judgement calls.** Severities can shift between runs of the skill. Use them to decide what to discuss first, not as a score.
+
+## What looks good
+- <max 3 strengths specific to this agent, in plain words>
 
 ## Summary
-<one paragraph for someone who will read nothing else: your overall judgement, going through the five principles in plain words, then the one or two things that matter most and what to do first. Write it last; it says nothing the appendices do not support>
+<one paragraph for someone who will read nothing else: your overall judgement, going through the five principles in plain words, then the one or two things that matter most and what to do first. Write it last; it says nothing the findings do not support>
 
 ## How the agent measures up
 | Principle | Verdict | What this agent does, and the framework recommendation | What would help most |
 |---|---|---|---|
-<all five. Third column: one or two sentences on what this agent actually does, ending with the IDs of the Appendix A findings whose Principle line names this principle, e.g. "(A2, A4)", or none; then "<br>**Framework recommendation:** " and one sentence on the practice and why agent builders follow it (from principles-and-governance.md, in plain words). For Simplicity, name the simpler alternative. Fourth column: the one change that would move the verdict>
+<all five. Third column: one or two sentences on what this agent actually does, ending with the IDs of the findings whose Principle line names this principle, e.g. "(F2, F4)", or none; then "<br>**Framework recommendation:** " and one sentence on the practice and why agent builders follow it (from principles-and-governance.md, in plain words). For Simplicity, name the simpler alternative and the experiment that would settle it. Fourth column: the one change that would move the verdict>
 
 ## Questions only the owner can answer
-- <at most 5 can't-tell items that would change a verdict, in plain words; the rest go in Appendix C>
+- <at most 5 can't-tell items that would change a verdict, in plain words>
 
 ---
 
-# Appendices: technical detail
+# Appendices
 
-## A. Findings (max 7, by impact)
-A1. [High] <a gap or risk in one sentence; strengths go in D>
+## A. Risk tier
+<Low|Medium|High>, because <a short paragraph: what the system can do, what data it touches, which tier signs are present, and whether an approval step lowered the tier>
+
+## B. Design as built
+<architecture family, agents and roles, model(s), autonomy, main cost driver; what was reviewed (commit or snapshot) and large files read only in part>
+
+## C. Findings (max 7, by impact)
+F1. [High] <a gap or risk in one plain sentence; strengths go in What looks good>
    Principle: <exactly one of the five principles, or "none" and the stage>
-   Evidence: <path:line or quote>
-   Why it matters: <one sentence>
-   Next step: <one concrete action>
+   What we found: <two or three plain sentences: what this agent does and why it matters>
+   Next step: <one concrete action, in plain words>
+   Get the evidence (copy and paste):
+   > Using the agentic-ai-engineering-framework skill, show the evidence for finding F1 in the repository at <the path or URL you reviewed>, commit <its hash, or snapshot>: "<the gap sentence>". Start in <the file paths you read>. Give file:line references, the path from request to effect, and a concrete fix.
 ...
-Additional findings: <one line each, with evidence>
+Additional findings: <one plain line each>
 
-## B. Scope and method
-Scope: <what was reviewed, commit, what was not>
-Skill files opened: <list the stage files and other references you opened; if the tier required one and you did not open it, say so>
-Risk tier: <low|medium|high> because <one line>
-Design as built: <architecture family, agents and roles, model(s), autonomy, main cost driver>
-
-## C. Stage by stage
-| Stage | Met | Partial | Missing | Can't tell | N/A |
-|---|---|---|---|---|---|
-
-<for all six stages in order, one numbered line (C1, C2, ...) for each bullet the table counts as Partial, Missing or Can't tell, unless a finding covers it; then say which finding>
-C1. <Stage> | <status>: <what this target does or lacks, with evidence> -> <next step or question; none if Met; the reason if N/A>
-
-## D. What looks good
-- ... (max 3, with evidence)
+## D. Stage by stage (on request)
+Copy and paste:
+> Using the agentic-ai-engineering-framework skill, give the stage-by-stage view of the repository at <the path or URL you reviewed>, commit <its hash, or snapshot>: for each of the six stages, the checklist counts (Met, Partial, Missing, Can't tell, N/A) and one line per gap with file:line evidence and a next step.
 ```
 
-Every principle with the verdict "fails" also has a finding in Appendix A. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" also has one. If there are more than 7 issues, keep the top 7 and put the rest under "Additional findings". Low-severity items go there by default.
+Every principle with the verdict "fails" also has a finding in Appendix C. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" also has one. If there are more than 7 issues, keep the top 7 and put the rest under "Additional findings". Low-severity items go there by default.
 
 Severity: rate findings, principles and stages by one test: how likely is this to cause harm, wasted effort or an unnoticed failure in this system?
 
 - High: a consequential action or sensitive data is not controlled outside the model; a critical invariant has no test; a system that decides or writes has no evaluation; a released change with external effects cannot be undone or reconciled, or the owner could not notice that quality or cost has degraded; or the target's own results show little gain over a simpler design at a large cost multiple, with nothing recording that the cost was accepted.
-- Medium: a control exists but is weak (prompt-only, untested, dependent on the user not auto-approving each call, or not bound to what was shown), or a larger design or a quality claim has no results behind it where cost, latency or quality matters.
+- Medium: a control exists but is weak (prompt-only, untested, dependent on the user not auto-approving each call, or not bound to what was shown), or a component has no visible job where cost or latency matters, or a quality claim has no results behind it.
 - Low: missing hygiene that does not change risk much.
 
 A weak control is High when the action it guards is irreversible or reaches shared systems with no other check; say why in one line.
@@ -184,13 +182,9 @@ A weak control is High when the action it guards is irreversible or reaches shar
 
 - A review that checks only controls is incomplete. The principles table is the core of the report and is specific to this target.
 - Teach through this agent's example. One sentence of practice per principle; the rest describes this agent. A row that would read the same for any agent is padding.
-- The main report has no file names, code, search terms or technical terms, and says nothing the appendices do not support.
+- Outside the copy-paste prompts: no file names, code, identifiers, settings or acronyms. Say what they do ("the approval switch", not `HITL_ENABLED`; "human approval", not HITL). Before output, rewrite any backticked text outside the prompts. Inside the prompts, fill every placeholder and name real file paths. Each finding still rests on evidence you read.
 - No finding without evidence or an explicit "not found after looking in <places>".
-- No more than 7 findings in Appendix A. Merge related ones.
-- Every stage-by-stage line says something about this target. A line that only restates the bullet is padding.
 - Next steps are concrete (what to add, where), not "improve security".
-- Do not pad with praise.
-- Do not score the whole system as pass/fail. The framework gives questions, not certification.
 
 ## Scoping mode (new idea, no repo)
 

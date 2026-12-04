@@ -1,7 +1,7 @@
 ## Foundational Principles
 
-- **Simplicity:** Choose the simplest architecture that satisfies the requirements. Additional tools, models, agents and orchestration must earn their place.
-- **Proportionality:** The level of architectural complexity, documentation, testing and oversight should be proportionate to the system's autonomy, risk and potential impact.
+- **Simplicity:** Choose the simplest architecture that satisfies the requirements. Every additional tool, model, agent or loop needs a job you can see in the system.
+- **Proportionality:** The rigour of documentation, testing and oversight should match the system's autonomy, risk and potential impact.
 - **Evidence over demos:** Use experiments, evaluations and production observations rather than assumptions or successful demos alone.
 - **Enforce outside the model:** Permissions and safety invariants need controls the model cannot talk its way around.
 - **Bounded autonomy:** Define what an agent may do, what it must not do and when it must stop or escalate.
