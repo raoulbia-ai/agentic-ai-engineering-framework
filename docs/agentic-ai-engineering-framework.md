@@ -535,3 +535,9 @@ A governance rule only holds if every stage does its part. Take the rule "the ag
 | Operate & Evolve | Every executed refund is recorded and monitored | Audit records, and an alert for any refund without a matching approval |
 
 If any row is missing, the rule is only as strong as the model's willingness to follow its prompt. The skill reports that gap under Enforce outside the model.
+
+---
+
+## Acknowledgement
+
+The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.

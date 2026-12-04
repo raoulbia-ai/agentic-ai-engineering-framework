@@ -73,6 +73,10 @@ skill/
 
 Version 0.1.20, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
 
+## Acknowledgement
+
+The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
