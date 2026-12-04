@@ -33,4 +33,6 @@ Ask, for example: "review this agent repo against the agentic engineering framew
 
 The full framework, with diagrams and a quick-reference checklist, is at https://github.com/raoulbia-ai/agentic-ai-engineering-framework.
 
+The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.
+
 License: MIT.
