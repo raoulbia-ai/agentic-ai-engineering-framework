@@ -31,7 +31,7 @@ Use the strongest model you have. In side-by-side checks on the same two agent r
 
 Ask, for example: "review this agent repo against the agentic engineering framework", "is my agent production ready?" or "scope a new agent for invoice triage".
 
-The full framework, with diagrams and a quick-reference checklist, is at https://github.com/raoulbia-ai/agentic-ai-engineering-framework.
+The full framework, with diagrams and a quick-reference checklist, is at https://github.com/raoulbia-ai/agentic-ai-engineering-framework. For how it aligns with published vendor guidance (Anthropic, OpenAI, Google, Microsoft, AWS), see [section 8](https://github.com/raoulbia-ai/agentic-ai-engineering-framework/blob/main/docs/agentic-ai-engineering-framework.md#8-how-the-framework-aligns-with-vendor-guidance).
 
 The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.
 
