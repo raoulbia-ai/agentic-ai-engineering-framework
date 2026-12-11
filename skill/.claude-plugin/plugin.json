@@ -2,7 +2,7 @@
   "name": "agentic-ai-engineering-framework",
   "displayName": "Agentic AI Engineering Framework",
   "description": "Find the engineering gaps in an agentic AI system before it ships: whether approvals, permissions and limits are enforced in code, not just in prompts. A read-only, plain-language review with next steps, or a one-page design brief for a new system.",
-  "version": "0.1.20",
+  "version": "0.1.21",
   "author": {
     "name": "raoulbia-ai"
   },
