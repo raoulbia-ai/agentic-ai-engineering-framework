@@ -75,5 +75,5 @@ Start with Stage 1 (`references/01-design.md`) with the user, then take the requ
 
 ## Depends On / Provides
 
-- Depends on: read access to the target repo. Optional: a repo-scanning tool, if one is available in your environment, for a first map of an unfamiliar repo.
+- Depends on: read access to the target repo.
 - Provides: a review report or a design brief, as text for the user. It does not write to the target.

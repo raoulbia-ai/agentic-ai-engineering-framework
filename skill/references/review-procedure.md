@@ -37,9 +37,9 @@ Look in these places before judging. Search broadly first, read second.
 
 | Stage | Where evidence usually lives |
 |---|---|
-| Design | README, design docs, agent definition files (purpose, non-goals), ticket links, `catalog-info.yaml` |
+| Design | README, design docs, agent definition files (purpose, non-goals), tickets, `catalog-info.yaml` |
 | Build | agent/prompt files, tool definitions and schemas, control loop code, config for model and budgets, memory or state code, retry logic |
-| Integrate | MCP or API configs, credential handling (`.env.example`, secret managers), permission scopes, input/output validation, sandboxing |
+| Integrate | MCP or API configs, how secrets are referenced (never their values), permission scopes, input/output validation, sandboxing |
 | Evaluate | `tests/`, evaluation datasets, golden files, CI jobs, benchmark scripts, red-team notes |
 | Deploy | Dockerfile, pipelines, version pinning, release notes, rollback docs, environment separation |
 | Operate | logging/tracing code, dashboards, alerts, runbooks, owner fields, retention settings, retirement notes |
@@ -58,7 +58,7 @@ Run at least one search for every stage in scope.
 | Build | Limits and stop rules | `max_`, `budget`, `timeout`, `retry`, `limit`, `stop` |
 | Build | Model choice, context, state, memory | model names and config, `prompt`, `memory`, `state`, `context`, `version` |
 | Integrate | Untrusted input handling | `untrusted`, `sanitize`, `escape`, `inject`, `treat .* as data` |
-| Integrate | Secrets | `token`, `secret`, `password`, `.env`, file-permission settings, `gitignore` |
+| Integrate | Secret handling | secret-store references, `gitignore`, file permissions (never read secret values) |
 | Evaluate | Evaluation | evaluation or evals folders, `golden`, `benchmark`, `tests/`, CI job names |
 | Deploy | Release and rollback | `release`, `rollback`, `canary`, `migrat`, lockfiles, pipeline files, changelog |
 | Operate | Logging and audit | `audit`, `log`, `trace`, `redact` |
@@ -155,13 +155,13 @@ F1. [High] <a gap or risk in one plain sentence; strengths go in What looks good
    What we found: <two or three plain sentences: what this agent does and why it matters>
    Next step: <one concrete action, in plain words>
    Get the evidence (copy and paste):
-   > Using the agentic-ai-engineering-framework skill, show the evidence for finding F1 in the repository at <the path or URL you reviewed>, commit <its hash, or snapshot>: "<the gap sentence>". Start in <the file paths you read>. Give file:line references, the path from request to effect, and a concrete fix.
+   > Using the agentic-ai-engineering-framework skill, show the evidence for finding F1 in <the repository path you reviewed>, commit <its hash, or snapshot>: "<the gap sentence>". Start in <the file paths you read>. Give file:line references, the path from request to effect, and a concrete fix.
 ...
 Additional findings: <one plain line each>
 
 ## D. Stage by stage (on request)
 Copy and paste:
-> Using the agentic-ai-engineering-framework skill, give the stage-by-stage view of the repository at <the path or URL you reviewed>, commit <its hash, or snapshot>: for each of the six stages, the checklist counts (Met, Partial, Missing, Can't tell, N/A) and one line per gap with file:line evidence and a next step.
+> Using the agentic-ai-engineering-framework skill, give the stage-by-stage view of <the repository path you reviewed>, commit <its hash, or snapshot>: for each of the six stages, the checklist counts (Met, Partial, Missing, Can't tell, N/A) and one line per gap with file:line evidence and a next step.
 ```
 
 Every principle with the verdict "fails" also has a finding in Appendix C. For a multi-agent or autonomous design where cost or latency matters, Simplicity or Evidence over demos at "partly" also has one. If there are more than 7 issues, keep the top 7 and put the rest under "Additional findings". Low-severity items go there by default.
