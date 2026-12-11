@@ -49,4 +49,4 @@ Hooks run code on events (prompt, tool use, file save, session start). Treat the
 
 ## Evaluation for teams of agents
 
-Look for tests of routing (does the right agent get the task), of the workflow (for example RED/GREEN/REFACTOR order), and of each hook — see Stage 4 (`04-evaluate.md`) for why this matters.
+Look for tests of routing (does the right agent get the task), of the workflow (for example RED/GREEN/REFACTOR order), and of each hook — see Stage 4 (`04-evaluate`) for why this matters.

@@ -4,8 +4,11 @@
   "description": "Find the engineering gaps in an agentic AI system before it ships: whether approvals, permissions and limits are enforced in code, not just in prompts. A read-only, plain-language review with next steps, or a one-page design brief for a new system.",
   "version": "0.1.21",
   "author": {
-    "name": "raoulbia-ai"
+    "name": "raoulbia-ai",
+    "url": "https://github.com/raoulbia-ai"
   },
+  "homepage": "https://github.com/raoulbia-ai/agentic-ai-engineering-framework",
+  "repository": "https://github.com/raoulbia-ai/agentic-ai-engineering-framework",
   "icon": ".claude-plugin/icon.png",
   "license": "MIT",
   "keywords": ["agents", "agentic-ai", "review", "governance", "evaluation", "design"]

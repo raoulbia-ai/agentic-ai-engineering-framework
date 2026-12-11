@@ -16,7 +16,7 @@ A guide for scoping, reviewing and improving agents and agentic workflows. It is
 | "Review this agent / repo against the framework" | **Review** |
 | "Should we build an agent for X?" / early idea | **Scoping** |
 | A specific question ("how should approvals work?") | **Lookup**: read the one matching stage file and answer |
-| A follow-up prompt from a review | **Evidence**: re-read the named files and answer with `path:line`; for the stage view, use the checklist and status values in `review-procedure.md` |
+| A follow-up prompt from a review | **Evidence**: re-read the named files and answer with `path:line`; for the stage view, use the checklist and status values in `review-procedure` |
 
 Not for: choosing a specific vendor or SDK, general code review, or legal/compliance sign-off. For those, say so and stop.
 
@@ -24,14 +24,14 @@ Not for: choosing a specific vendor or SDK, general code review, or legal/compli
 
 | Stage | Core question | Reference |
 |---|---|---|
-| 1. Design | What should we build? | `references/01-design.md` |
-| 2. Build | How do we implement it? | `references/02-build.md` |
-| 3. Integrate | How does it connect safely? | `references/03-integrate.md` |
-| 4. Evaluate | Does it meet expectations? | `references/04-evaluate.md` |
-| 5. Deploy | Is it ready for production? | `references/05-deploy.md` |
-| 6. Operate & Evolve | Does it remain effective? | `references/06-operate.md` |
+| 1. Design | What should we build? | `references/01-design` |
+| 2. Build | How do we implement it? | `references/02-build` |
+| 3. Integrate | How does it connect safely? | `references/03-integrate` |
+| 4. Evaluate | Does it meet expectations? | `references/04-evaluate` |
+| 5. Deploy | Is it ready for production? | `references/05-deploy` |
+| 6. Operate & Evolve | Does it remain effective? | `references/06-operate` |
 
-Cross-cutting: `references/principles-and-governance.md` (principles, example risk tiers, governance). One-page checklist: `references/checklist.md`. Stages are concerns, not a waterfall.
+Reference files are Markdown files in `references/`, named here without the extension. Cross-cutting: `references/principles-and-governance` (principles, example risk tiers, governance). One-page checklist: `references/checklist`. Stages are concerns, not a waterfall.
 
 ## Principles (apply to every answer)
 
@@ -41,18 +41,18 @@ Cross-cutting: `references/principles-and-governance.md` (principles, example ri
 - **Bounded autonomy:** what the agent may do, must not do, and when it stops or escalates.
 - **Enforce outside the model:** permissions and safety invariants need controls the model cannot talk its way around.
 
-In a review, give each principle a verdict with evidence before judging the checklist; the report teaches the practice behind each one through this agent's example. In a design brief, show how each one is applied. A stated reason or a README claim is a claim; only results are evidence.
+In a review, give each principle a verdict with evidence before judging the checklist; the report teaches the practice behind each one through this agent's example. In a design brief, show how each one is applied. A stated reason or a docs claim is a claim; only results are evidence.
 
 ## Review mode
 
-1. Read `references/review-procedure.md` first. It defines the steps, evidence sources, status values and the report format.
+1. Read `references/review-procedure` first. It defines the steps, evidence sources, status values and the report format.
 2. State scope and risk tier, then collect evidence from the repo (read-only).
-3. Judge the five principles first (the procedure gives a test for each), then items from `references/checklist.md`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks.md`.
+3. Judge the five principles first (the procedure gives a test for each), then items from `references/checklist`, and open all six stage files. For multi-agent systems and hooks, also read `references/multi-agent-and-hooks`.
 4. Report in plain words for a non-engineer: what looks good, a summary, the principles table (for each principle, what this agent does and the framework recommendation) and the questions only the owner can answer. Appendices: risk tier, design as built, findings (max 7, each with its principle, what was found, a next step and a copy-paste prompt for the technical evidence) and a copy-paste prompt for the stage-by-stage view.
 
 ## Scoping mode
 
-Start with Stage 1 (`references/01-design.md`) with the user, then take the request through Stages 2 to 6, state the risk tier, and end with a one-page design brief. The procedure and brief layout are at the end of `review-procedure.md`.
+Start with Stage 1 (`references/01-design`) with the user, then take the request through Stages 2 to 6, state the risk tier, and end with a one-page design brief. The procedure and brief layout are at the end of `review-procedure`.
 
 ## Rules
 

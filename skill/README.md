@@ -13,11 +13,7 @@ It also helps scope new work: describe an idea and it produces a one-page design
 
 ## Privacy
 
-This plugin collects, stores and sends no data. It contains only instructions and reference text; it has no connectors, MCP servers, scripts, hooks or network calls, and no service behind it. When you use it, Claude reads the repository, configuration or design you point it at, within your own session, to write the review or brief. Nothing is sent to the author or to any third party, and nothing is retained by the plugin. Questions: open an issue in the project's GitHub repository.
-
-## Install
-
-Add it from the Claude plugin directory.
+This plugin collects, stores and sends no data. It contains only instructions and reference text; it has no connectors, MCP servers, scripts, hooks or network calls, and no service behind it. When you use it, Claude reads the repository, configuration or design you point it at, within your own session, to write the review or brief. Nothing is sent to the author or to any third party, and nothing is retained by the plugin. Questions: open an issue at https://github.com/raoulbia-ai/agentic-ai-engineering-framework/issues.
 
 ## Which model
 
@@ -27,8 +23,8 @@ Use the strongest model you have. In side-by-side checks on the same two agent r
 
 Ask, for example: "review this agent repo against the agentic engineering framework", "is my agent production ready?" or "scope a new agent for invoice triage".
 
-The full framework, with diagrams, a quick-reference checklist and how it aligns with published vendor guidance (Anthropic, OpenAI, Google, Microsoft, AWS), is in the project's GitHub repository.
+The full framework, with diagrams and a quick-reference checklist, is at https://github.com/raoulbia-ai/agentic-ai-engineering-framework. For how it aligns with published vendor guidance (Anthropic, OpenAI, Google, Microsoft, AWS), see [section 8](https://github.com/raoulbia-ai/agentic-ai-engineering-framework/blob/main/docs/agentic-ai-engineering-framework.md#8-how-the-framework-aligns-with-vendor-guidance).
 
-The content of this framework is informed by the EITC/AI/AGT Agentic Artificial Intelligence course.
+The content of this framework is informed by the [EITC/AI/AGT Agentic Artificial Intelligence](https://eitca.org/programmes/eitc-ai-agt-agentic-artificial-intelligence/) course.
 
 License: MIT.
