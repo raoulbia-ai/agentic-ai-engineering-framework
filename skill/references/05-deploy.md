@@ -15,18 +15,7 @@ Treat prompts, tool schemas, model versions, policies, retrieval indexes and lif
 
 Use proportionate release checks: static validation, representative golden tasks, security regressions and staging runs as relevant. For consequential systems, consider shadow testing or canary releases, monitor defined metrics, and expand rollout only when results remain acceptable. A small low-risk application may need only a repeatable smoke test and a known previous version.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    A[Versioned<br/>change] --> B[Release<br/>checks]
-    B --> C{Checks<br/>pass?}
-    C -->|No| H[Fix and<br/>retest]
-    C -->|Yes| D[Staged<br/>rollout]
-    D --> E{Metrics<br/>acceptable?}
-    E -->|Yes| F[Full rollout and<br/>monitoring]
-    E -->|No| G["Pause or rollback;<br/>reconcile effects"]
-    F -->|Regression| G
-```
+The flow: a versioned change goes through release checks; if they fail, fix and retest. If they pass, roll out in stages. If metrics are acceptable, complete the rollout and keep monitoring; otherwise, or on a later regression, pause or roll back and reconcile effects.
 
 Plan rollback of model, prompt, tool and configuration changes together where compatibility requires it. Decide how to handle in-flight tasks, state migrations and already-completed external actions. Rolling back software does not undo a refund, message or other side effect; reconciliation or compensation may be needed.
 

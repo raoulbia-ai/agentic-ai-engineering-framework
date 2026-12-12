@@ -19,19 +19,7 @@ Control patterns determine when the agent plans, acts, observes, revises and sto
 
 Choose patterns by task shape: flexible loops for exploration, plans for structured multi-step work, and verification for critical requirements. Model-based verification is fallible; non-negotiable permissions and safety invariants need enforceable controls.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    Req[Task / request] --> State[(Task state)]
-    State --> CP{Control pattern}
-    CP --> Tool[Validated tool call]
-    CP --> Ret[Retrieval with provenance]
-    Tool --> Obs[Observation]
-    Ret --> Obs
-    Obs --> State
-    CP -->|Stop condition met| Out[Output and evidence]
-    CP -->|Budget exhausted or approval needed| Hold[Stop or escalate]
-```
+The loop: a request sets up the task state. The control pattern reads it and chooses a validated tool call or a retrieval with provenance; the observation updates the state. Meeting the stop condition ends the loop with output and evidence; an exhausted budget or needed approval stops or escalates it.
 
 ### Multi-agent coordination
 
@@ -53,17 +41,7 @@ For consequential state changes, use **draft/commit separation** or a dry-run/pr
 
 An **approval packet** should give a reviewer the proposed action, reason, evidence, expected consequences, risk and available rollback or remediation option. Bind approvals to the specific action and relevant parameters; reject expired or materially changed requests.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    A[Agent proposes<br/>action] --> P[Approval<br/>packet]
-    P --> G{{"Gate<br/>(outside the model)"}}
-    G --> R([Reviewer<br/>decides])
-    R -->|Approved and<br/>valid at commit| Y["Re-check at commit,<br/>execute once, receipt"]
-    R -->|Rejected, expired<br/>or invalid| N["Record reason,<br/>hold or escalate"]
-    Y --> L[(Audit log)]
-    N --> L
-```
+The flow: the agent proposes an action in an approval packet, and a gate outside the model passes it to the reviewer. If approved, the system re-checks validity at commit, executes once and issues a receipt. If rejected, expired or invalid, it records the reason and holds or escalates. Both paths write to the audit log.
 
 ### Grounding and retrieval
 

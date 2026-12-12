@@ -21,19 +21,7 @@ Run repeated trials for stochastic behavior. Choose sample sizes appropriate to 
 
 Prefer deterministic checks for structured outputs and permissions. Where human or model-based evaluators are needed, use explicit rubrics and calibrate against reviewed examples. Investigate disagreement and evaluator bias rather than treating an evaluator score as ground truth.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    A[Requirements and<br/>thresholds] --> B[Private<br/>evaluation suite]
-    C[Public<br/>benchmarks] -.-> B
-    B --> D[Tasks, failures,<br/>adversarial cases]
-    D --> E[Repeated runs<br/>and baselines]
-    E --> F{Criteria<br/>met?}
-    F -->|Yes| G[Release<br/>decision]
-    F -->|No| H[Revise and<br/>retest]
-    G --> I[Production<br/>monitoring]
-    I -->|Regressions| B
-```
+The cycle: requirements and thresholds define the private evaluation suite, informed by public benchmarks. Run its tasks, failures and adversarial cases repeatedly and against baselines. If the criteria are met, make the release decision and monitor production, feeding regressions back into the suite. If not, revise and retest.
 
 Rerun relevant regression cases when prompts, models, tools, policies or retrieval indexes change. Test model substitutions end to end, including tool use, latency and safety behavior. Add production failures to the evaluation suite when appropriate.
 

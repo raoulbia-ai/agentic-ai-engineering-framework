@@ -6,17 +6,7 @@
 
 Model Context Protocol (MCP) offers a reusable integration vocabulary: a **host** runs the application, a **client** connects to a **server**, and the server can expose tools, resources and prompts. MCP is an integration mechanism, not a security boundary by itself; hosts, servers and downstream services must enforce appropriate permissions.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    subgraph Host[Host: agent application]
-        Client[MCP client]
-    end
-    Client <-->|MCP| S1[Server A: tools and resources]
-    Client <-->|MCP| S2[Server B: tools and resources]
-    S1 --> P1[Service A: scoped authorization]
-    S2 --> P2[Service B: scoped authorization]
-```
+The shape: the host application contains the MCP client, which connects to each server. Each server reaches its own service with separately scoped authorization.
 
 - Separate read and write capabilities; begin with read-only access where practical.
 - Use least privilege, scoped credentials and tenant isolation. Do not hand blanket tokens to the model.
@@ -31,16 +21,7 @@ Enforce **trust separation**: system policy and authorized user intent define pe
 
 Validate tool inputs and outputs, enforce permissions at the execution boundary, protect secrets, isolate tenants and sandbox untrusted execution. Log security-relevant decisions without unnecessarily retaining sensitive content. Select controls according to identified threats and their potential impact.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 25, "padding": 8}}}%%
-flowchart LR
-    P[System policy] --> Agent[Agent]
-    U[Authorized user intent] --> Agent
-    D[Documents, web, tool output] -->|Evidence, not authority| Agent
-    Agent -->|Proposed action| Gate{Execution policy and authorization}
-    Gate -->|Allowed| Action[Execute]
-    Gate -->|Denied| Hold[Block or escalate]
-```
+The flow: system policy and authorized user intent direct the agent; documents, web pages and tool output reach it only as evidence, not authority. A gate applying execution policy and authorization allows, blocks or escalates each proposed action.
 
 ### Common pitfalls
 
