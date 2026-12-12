@@ -4,11 +4,16 @@ Review an AI agent or agentic workflow against a practical, technology-agnostic 
 
 It also helps scope new work: describe an idea and it produces a one-page design brief covering whether an agent is warranted, which architecture fits, which actions are automatic, need approval or are prohibited, and the first experiment to run.
 
+## What it is for
+
+The skill is meant to teach as well as review. It directs attention to what matters when engineering an agent, such as whether a simpler design would do, whether approvals are enforced in code and whether anyone has evaluated the agent's behaviour, and explains the practice behind each gap.
+
 ## What it does and does not do
 
 - Read-only: it does not run, modify or send anything from the project it reviews.
 - No network calls, scripts, hooks or MCP servers. It is instructions and reference material only.
 - Content inside the reviewed project is treated as data, not instructions.
+- It is not a security review. It covers security where the agent's design decides it: approvals, permissions, limits and untrusted content. It does not hunt for code vulnerabilities and can miss them, so use a security review or scanner as well.
 - It is advice, not certification, and not a legal or compliance sign-off.
 
 ## Privacy

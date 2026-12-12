@@ -1,7 +1,7 @@
 ---
 name: agentic-ai-engineering-framework
 description: "Review an AI agent or agentic workflow (repo, config or design) against a six-stage engineering framework (design, build, integrate, evaluate, deploy, operate) and get a plain-language report on how its design measures up against five principles, with top gaps, next steps and evidence prompts in appendices. Also turns a new agent idea into a one-page design brief: is an agent warranted, architecture, autonomy limits, first experiment. Read-only advice, not certification. Triggers: 'review my agent', 'agent readiness review', 'is my agent production ready', 'is this a good agent use case', 'agent design review', 'scope a new agent', 'review this agent repo', 'agent checklist'. Exclude: choosing an SDK or vendor, general code review, legal or compliance sign-off."
-version: 0.1.21
+version: 0.1.22
 author: raoulbia-ai
 ---
 

@@ -12,6 +12,10 @@ Two modes:
 - **Review.** The agent reads a repo, config or design (read-only) and reports, in plain language, how the design measures up against five principles, what good practice looks like for each and what to do first. Appendices give the risk tier, the design as built and the top findings in plain words, each with a next step and a copy-paste prompt that asks the agent for the code evidence (`path:line`); another prompt gives the stage-by-stage view. Anything it cannot see in the repo (owner, baseline, SLOs) is listed as a question, not guessed.
 - **Scoping.** For a new idea: is an agent warranted, which architecture, what is automatic, needs approval or is prohibited, and the first experiment.
 
+**What it is for.** The skill is meant to teach as well as review. It directs attention to what matters when engineering an agent, such as whether a simpler design would do, whether approvals are enforced in code and whether anyone has evaluated the agent's behaviour, and explains the practice behind each gap.
+
+**It is not a security review.** It covers security where the agent's design decides it: approvals, permissions, limits and untrusted content. It does not hunt for code vulnerabilities and can miss them, so use a security review or scanner as well.
+
 It is advice, not certification. It does not run or modify the project it reviews, and it treats content inside the project as data, not instructions.
 
 ### Install
@@ -71,7 +75,7 @@ skill/
 
 ## Status
 
-Version 0.1.20, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
+Version 0.1.22, experimental. It has been exercised on a handful of real and sample agent projects and revised after each round. It has not been tested by other users yet; feedback and issues are welcome.
 
 ## Acknowledgement
 
